@@ -1,0 +1,160 @@
+/* ---------- Base Header ---------- */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+.logo-img {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Hide hamburger on desktop */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #333;
+  transition: transform 0.3s ease;
+}
+
+.menu-toggle:active {
+  transform: rotate(90deg) scale(1.1);
+}
+
+/* ---------- Desktop Nav ---------- */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #000000;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: #555555;
+}
+
+.header-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-avatar-img {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ddd;
+}
+
+.profile-name {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #000000;
+}
+
+.login-btn,
+.logout-btn {
+  background: none;
+  border: 1px solid #000000;
+  color: #000000;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.login-btn:hover,
+.logout-btn:hover {
+  background: #000000;
+  color: #ffffff;
+}
+
+/* ---------- Mobile Styles ---------- */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  /* Override desktop style */
+  .header-right {
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    border-top: 1px solid #eee;
+
+    /* Hidden by default */
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+  }
+
+  .header-right.open {
+    max-height: 400px; /* enough space */
+    opacity: 1;
+    transform: translateY(0);
+    padding: 20px;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+  }
+
+  .header-profile {
+    width: 100%;
+    justify-content: flex-start;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+  }
+
+  /* Animate nav links */
+  .nav-link {
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s ease;
+  }
+
+  .header-right.open .nav-link {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* stagger */
+  .nav-links .nav-link:nth-child(1) { transition-delay: 0.05s; }
+  .nav-links .nav-link:nth-child(2) { transition-delay: 0.1s; }
+  .nav-links .nav-link:nth-child(3) { transition-delay: 0.15s; }
+  .nav-links .nav-link:nth-child(4) { transition-delay: 0.2s; }
+  .nav-links .nav-link:nth-child(5) { transition-delay: 0.25s; }
+}

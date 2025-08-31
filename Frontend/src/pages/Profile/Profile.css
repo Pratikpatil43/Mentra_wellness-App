@@ -1,0 +1,271 @@
+.profile-page {
+  display: flex;
+  justify-content: center;
+  padding: 50px;
+  background: #f4f7fb;
+  min-height: 100vh;
+  font-family: "Inter", sans-serif;
+}
+
+.profile-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  width: 70%;
+  max-width: 1100px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.3s;
+}
+
+.profile-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+
+.profile-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-photo {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #4a90e2;
+  margin-bottom: 10px;
+}
+
+.profile-info {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.profile-info h2 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #222;
+}
+
+.profile-email {
+  color: #666;
+  font-size: 1rem;
+  margin: 6px 0;
+}
+
+.profile-level {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #4a90e2;
+}
+
+.profile-right {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: 100%;
+}
+
+.xp-section, .streak-section {
+  background: #f9fafc;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.xp-title, .streak-title {
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.xp-bar {
+  width: 100%;
+  height: 16px;
+  background: #eee;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.xp-progress {
+  height: 100%;
+  background: linear-gradient(90deg, #4a90e2, #00bfff);
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+
+.xp-count {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  color: #555;
+  font-weight: 500;
+}
+
+.streak-value {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #ff7f50;
+}
+
+/* ✅ Responsive Design */
+@media (max-width: 1024px) {
+  .profile-card {
+    width: 90%;
+    padding: 30px;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .profile-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 95%;
+    padding: 20px;
+  }
+
+  .profile-right {
+    gap: 20px;
+  }
+
+  .profile-info h2 {
+    font-size: 1.5rem;
+  }
+
+  .profile-email,
+  .profile-level,
+  .xp-count {
+    font-size: 0.9rem;
+  }
+
+  .streak-value {
+    font-size: 1.3rem;
+  }
+
+  .xp-bar {
+    height: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-card {
+    padding: 15px;
+    gap: 15px;
+  }
+
+  .profile-photo {
+    width: 100px;
+    height: 100px;
+  }
+
+  .profile-info h2 {
+    font-size: 1.3rem;
+  }
+
+  .streak-value {
+    font-size: 1.1rem;
+  }
+}
+
+
+.delete-account-container {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.delete-account-btn {
+  background-color: #ff4d4f;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.delete-account-btn:hover {
+  background-color: #ff1f1f;
+}
+
+
+
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+/* Modal Content */
+.modal-content {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  width: 400px;
+  max-width: 90%;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  animation: fadeIn 0.3s ease;
+}
+
+/* Modal Input */
+.modal-input {
+  width: 90%;
+  padding: 10px;
+  margin: 20px 0;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* Buttons */
+.modal-buttons {
+  display: flex;
+  justify-content: space-between;
+}
+
+.modal-cancel-btn {
+  background: #ccc;
+  color: #000;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.modal-delete-btn {
+  background: #ff4d4f;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.modal-delete-btn:hover {
+  background: #ff1f1f;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
